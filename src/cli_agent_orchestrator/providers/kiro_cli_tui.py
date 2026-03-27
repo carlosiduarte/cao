@@ -171,9 +171,7 @@ class KiroCliTuiProvider(BaseProvider):
                 None,
             )
             content_above = bottom_lines[:prompt_idx] if prompt_idx else []
-            has_response = any(
-                re.search(RESPONSE_CONTENT_PATTERN, line) for line in content_above
-            )
+            has_response = any(re.search(RESPONSE_CONTENT_PATTERN, line) for line in content_above)
             return TerminalStatus.COMPLETED if has_response else TerminalStatus.IDLE
 
         # Check for errors
